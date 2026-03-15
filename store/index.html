@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Storefront – Browse products, add to cart, and checkout" />
+    <title>Store — E-Commerce Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../shared/shared.css" />
+    <link rel="stylesheet" href="store.css" />
+</head>
+
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="store-wrapper">
+        <!-- Header / Navbar -->
+        <header class="store-header">
+            <div class="header-left">
+                <a href="../index.html" class="back-link" id="back-home">← Home</a>
+                <h1 class="store-logo">
+                    <span class="logo-icon">🏬</span>
+                    <span class="logo-text">Store</span>
+                </h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box" id="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search products..." />
+                </div>
+                <div class="filter-group">
+                    <select id="category-filter" title="Filter by category">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <button class="cart-toggle-btn btn btn-primary" id="cart-toggle-btn">
+                    🛒 Cart
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="store-main">
+            <section class="products-grid" id="products-grid">
+            </section>
+
+            
+            <div class="store-empty" id="store-empty" hidden>
+                <div class="empty-icon">🏪</div>
+                <h2>No Products Available</h2>
+                <p>The admin hasn't added any products yet. Check back soon!</p>
+                <a href="../admin/index.html" class="btn btn-primary mt-1rem">Go to Admin Dashboard</a>
+            </div>
+
+            
+            <div class="store-empty" id="no-results" hidden>
+                <div class="empty-icon">🔎</div>
+                <h2>No Results Found</h2>
+                <p>Try a different search term or category.</p>
+            </div>
+        </main>
+    </div>
+
+    
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">🛒 Your Cart</h2>
+            <button class="cart-close-btn" id="cart-close-btn">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Rendered by JS -->
+        </div>
+        <div class="cart-empty" id="cart-empty">
+            <div class="empty-icon">🛒</div>
+            <p>Your cart is empty</p>
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="cart-total-amount" id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="btn btn-success cart-checkout-btn" id="checkout-btn">
+                💳 Checkout
+            </button>
+            <button class="btn btn-outline cart-clear-btn" id="clear-cart-btn">
+                Clear Cart
+            </button>
+        </div>
+    </aside>
+
+    <script src="../shared/shared.js"></script>
+    <script src="store.js"></script>
+</body>
+
+</html>

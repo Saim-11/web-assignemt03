@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="E-Commerce Engine – Admin Dashboard & Customer Storefront powered by Vanilla JavaScript" />
+  <title>E-Commerce Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/shared.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+
+    
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: var(--accent);
+      top: -150px; left: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: var(--success);
+      bottom: -100px; right: -80px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -40px); }
+    }
+
+    .landing-container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .landing-logo {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .landing-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-light), var(--success));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .landing-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      max-width: 440px;
+    }
+
+    .landing-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .landing-card {
+      padding: 2.5rem 2rem;
+      width: 240px;
+      text-decoration: none;
+      transition: all var(--transition-slow);
+    }
+    .landing-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: var(--shadow-glow);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="landing-container">
+    <div class="landing-logo">🛒</div>
+    <h1 class="landing-title">E-Commerce Engine</h1>
+    <p class="landing-subtitle">
+      A full-stack Vanilla JS application — manage inventory and shop, all from your browser.
+    </p>
+    <div class="landing-links">
+      <a href="admin/index.html" class="landing-card glass-card" id="admin-link">
+        <div class="card-icon">⚙️</div>
+        <div class="card-title">Admin Dashboard</div>
+        <p class="card-desc">Manage products, pricing, categories &amp; stock levels.</p>
+      </a>
+      <a href="store/index.html" class="landing-card glass-card" id="store-link">
+        <div class="card-icon">🏬</div>
+        <div class="card-title">Storefront</div>
+        <p class="card-desc">Browse products, add to cart &amp; checkout.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
